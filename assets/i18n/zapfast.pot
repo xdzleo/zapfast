@@ -1738,6 +1738,10 @@ msgstr ""
 msgid "Off, contacts never see you online while ZapFast is open."
 msgstr ""
 
+#: src/ui/settings.rs:68
+msgid "Contacts see: {status}"
+msgstr ""
+
 #: src/ui/settings.rs:593
 msgid "Blocked contacts"
 msgstr ""

@@ -43,6 +43,29 @@ impl From<String> for Text {
     }
 }
 
+/// What contacts currently see of us: online, or our last seen as the
+/// server reports it. Before the server answers, the setting's own hint.
+fn own_presence_note(app: &App, locale: Locale) -> Text {
+    let presence = app.me.as_deref().and_then(|me| app.presence.get(me));
+    let status = match presence {
+        Some(presence) if presence.online => crate::i18n::gettext(locale, "online").into_owned(),
+        Some(presence) => match presence.last_seen {
+            Some(seen) => crate::util::last_seen(locale, seen),
+            None => String::new(),
+        },
+        None => String::new(),
+    };
+    if status.is_empty() {
+        return translated(
+            locale,
+            "Off, contacts never see you online while ZapFast is open.",
+        );
+    }
+    crate::i18n::gettext(locale, "Contacts see: {status}")
+        .replace("{status}", &status)
+        .into()
+}
+
 /// Translates a settings string and keeps its English source for the search.
 fn translated(locale: Locale, source: &'static str) -> Text {
     Text {
@@ -590,7 +613,7 @@ fn sections(app: &App) -> Vec<Section> {
     );
     privacy.account_toggle(
         translated(locale, "Show when you are online"),
-        translated(locale, "Off, contacts never see you online while ZapFast is open."),
+        own_presence_note(app, locale),
         |settings| &mut settings.show_online,
     );
     app_lock_rows(app, &mut privacy);

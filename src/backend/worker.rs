@@ -4216,6 +4216,16 @@ impl Worker {
                     self.presence_in_flight = false;
                     self.presence_refresh_pending = false;
                     self.announce_presence(self.online_wanted);
+                    // Our own presence, as contacts see it: the server reports
+                    // our "last seen" like any other subscribed contact's.
+                    if let Some(jid) = me.clone() {
+                        let client = client.clone();
+                        tokio::spawn(async move {
+                            if let Err(error) = client.presence().subscribe(jid).await {
+                                log::debug!("own presence not subscribed: {error}");
+                            }
+                        });
+                    }
                     spawn_pin_limit_check(client.clone(), self.events.clone(), self.waker.clone());
                     spawn_calling_gate_log(client.clone());
                     let channels = self.commands.clone();
@@ -4351,8 +4361,12 @@ impl Worker {
                 });
             }
             E::Presence(presence) => {
+                let id = self.canonical(&presence.from);
+                // Our own update may name either of our ids; the interface
+                // knows us by `me()`.
+                let id = if self.is_me(&id) { self.me() } else { id };
                 self.emit(Event::Presence {
-                    id: self.canonical(&presence.from),
+                    id,
                     online: presence.status != PresenceStatus::Unavailable,
                     last_seen: presence.last_seen.map(|when| when.timestamp()),
                 });

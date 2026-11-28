@@ -20015,6 +20015,7 @@ mod tests {
         let mut app = app();
         let (backend, mut commands) = Backend::recording();
         app.backend = backend;
+        app.account_mut().settings.show_online = true;
         let mut reported = || {
             std::iter::from_fn(|| commands.try_recv().ok())
                 .filter_map(|command| match command {
@@ -20041,7 +20042,8 @@ mod tests {
         let mut app = app();
         let (backend, mut commands) = Backend::recording();
         app.backend = backend;
-        app.account_mut().settings.show_online = false;
+        // Hidden by default.
+        assert!(!app.account().settings.show_online);
         app.window_focused = true;
         app.report_presence();
         assert!(matches!(commands.try_recv(), Ok(Command::SetOnline(false))));
@@ -20063,6 +20065,7 @@ mod tests {
         let mut app = app();
         let (backend, mut commands) = Backend::recording();
         app.backend = backend;
+        app.account_mut().settings.show_online = true;
         app.window_focused = true;
         app.report_presence();
         assert!(matches!(commands.try_recv(), Ok(Command::SetOnline(true))));

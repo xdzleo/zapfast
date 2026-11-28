@@ -1849,6 +1849,9 @@ msgstr "Mostrar quando você está online"
 msgid "Off, contacts never see you online while ZapFast is open."
 msgstr "Desligado, seus contatos nunca veem você online enquanto o ZapFast estiver aberto."
 
+msgid "Contacts see: {status}"
+msgstr "Seus contatos veem: {status}"
+
 #: src/ui/settings.rs:593
 #, fuzzy
 msgid "Blocked contacts"
