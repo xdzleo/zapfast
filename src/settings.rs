@@ -824,6 +824,9 @@ impl Settings {
 pub struct AccountSettings {
     pub send_read_receipts: bool,
     pub send_typing: bool,
+    /// Announce "online" while the window has focus. Off, the account stays
+    /// unavailable to contacts the whole time ZapFast is open.
+    pub show_online: bool,
     #[serde(alias = "auto_download_images")]
     pub auto_download: bool,
     pub last_chat: Option<String>,
@@ -850,6 +853,7 @@ impl Default for AccountSettings {
         Self {
             send_read_receipts: true,
             send_typing: true,
+            show_online: true,
             auto_download: true,
             last_chat: None,
             notifications: true,
@@ -868,6 +872,7 @@ impl AccountSettings {
         Self {
             send_read_receipts: settings.send_read_receipts,
             send_typing: settings.send_typing,
+            show_online: true,
             auto_download: settings.auto_download,
             last_chat: settings.last_chat.clone(),
             notifications: settings.notifications,

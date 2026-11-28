@@ -10442,7 +10442,7 @@ impl App {
             self.window_focused && !self.window_hidden && !self.power.conditions().display_off;
         let active = self.active;
         for (index, account) in self.accounts.iter_mut().enumerate() {
-            let online = looking && index == active;
+            let online = looking && index == active && account.settings.show_online;
             if account.reported_online != Some(online) {
                 account.reported_online = Some(online);
                 account.backend.send(Command::SetOnline(online));
@@ -20034,6 +20034,28 @@ mod tests {
         app.window_focused = true;
         app.report_presence();
         assert!(reported().is_empty());
+    }
+
+    #[test]
+    fn presence_stays_offline_when_online_is_hidden() {
+        let mut app = app();
+        let (backend, mut commands) = Backend::recording();
+        app.backend = backend;
+        app.account_mut().settings.show_online = false;
+        app.window_focused = true;
+        app.report_presence();
+        assert!(matches!(commands.try_recv(), Ok(Command::SetOnline(false))));
+
+        // Turning it back on announces at once while the window has focus.
+        app.account_mut().settings.show_online = true;
+        app.report_presence();
+        assert!(matches!(commands.try_recv(), Ok(Command::SetOnline(true))));
+
+        // Turning it off again goes offline without waiting for a blur.
+        app.account_mut().settings.show_online = false;
+        app.report_presence();
+        assert!(matches!(commands.try_recv(), Ok(Command::SetOnline(false))));
+        assert!(commands.try_recv().is_err());
     }
 
     #[test]

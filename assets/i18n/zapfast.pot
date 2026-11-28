@@ -1730,6 +1730,14 @@ msgstr ""
 msgid "Show when you are typing"
 msgstr ""
 
+#: src/ui/settings.rs:592
+msgid "Show when you are online"
+msgstr ""
+
+#: src/ui/settings.rs:593
+msgid "Off, contacts never see you online while ZapFast is open."
+msgstr ""
+
 #: src/ui/settings.rs:593
 msgid "Blocked contacts"
 msgstr ""

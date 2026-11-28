@@ -1843,6 +1843,12 @@ msgstr "Enviar confirmações de leitura"
 msgid "Show when you are typing"
 msgstr "Mostrar quando você está digitando"
 
+msgid "Show when you are online"
+msgstr "Mostrar quando você está online"
+
+msgid "Off, contacts never see you online while ZapFast is open."
+msgstr "Desligado, seus contatos nunca veem você online enquanto o ZapFast estiver aberto."
+
 #: src/ui/settings.rs:593
 #, fuzzy
 msgid "Blocked contacts"

@@ -588,6 +588,11 @@ fn sections(app: &App) -> Vec<Section> {
         "",
         |settings| &mut settings.send_typing,
     );
+    privacy.account_toggle(
+        translated(locale, "Show when you are online"),
+        translated(locale, "Off, contacts never see you online while ZapFast is open."),
+        |settings| &mut settings.show_online,
+    );
     app_lock_rows(app, &mut privacy);
     privacy.row(
         translated(locale, "Blocked contacts"),
